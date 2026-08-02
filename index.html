@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Corner</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f1f5f9;
+      color: #111827;
+    }
+
+    header {
+      background: #075e54;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      margin-bottom: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      color: #075e54;
+    }
+
+    button {
+      background: #075e54;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #064e46;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .chat {
+      background: #e7f8f5;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 8px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚽ Football Corner</h1>
+  <p>eFootball League • Fixtures • Results • Chat</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🏆 Football Corner League</h2>
+    <p>Welcome to the official Football Corner league.</p>
+    <button onclick="alert('League registration coming next!')">
+      Join League
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>📅 Fixtures</h2>
+
+    <div class="chat">
+      <strong>Player 1</strong> 🆚 <strong>Player 2</strong>
+      <br>
+      Match: Pending
+    </div>
+
+    <div class="chat">
+      <strong>Player 3</strong> 🆚 <strong>Player 4</strong>
+      <br>
+      Match: Pending
+    </div>
+
+    <button onclick="alert('Automatic fixtures will be added next!')">
+      Generate Fixtures
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>📊 Submit Match Result</h2>
+
+    <input type="text" id="player1" placeholder="Player 1">
+
+    <input type="text" id="player2" placeholder="Player 2">
+
+    <input type="number" id="score1" placeholder="Player 1 Score">
+
+    <input type="number" id="score2" placeholder="Player 2 Score">
+
+    <button onclick="submitResult()">
+      Submit Result
+    </button>
+
+    <p id="resultMessage"></p>
+  </div>
+
+  <div class="card">
+    <h2>💬 League Chat</h2>
+
+    <div class="chat">
+      👤 Welcome to Football Corner!
+    </div>
+
+    <div class="chat">
+      ⚽ Players can discuss fixtures and results here.
+    </div>
+
+    <textarea id="message" placeholder="Write a message..."></textarea>
+
+    <button onclick="sendMessage()">
+      Send Message
+    </button>
+
+    <div id="messages"></div>
+  </div>
+
+</div>
+
+<footer>
+  ⚽ Football Corner © 2026
+</footer>
+
+<script>
+
+function submitResult() {
+
+  let player1 = document.getElementById("player1").value;
+  let player2 = document.getElementById("player2").value;
+  let score1 = document.getElementById("score1").value;
+  let score2 = document.getElementById("score2").value;
+
+  if (!player1 || !player2 || score1 === "" || score2 === "") {
+    alert("Please fill in all match details.");
+    return;
+  }
+
+  document.getElementById("resultMessage").innerHTML =
+    "✅ Result submitted: " +
+    player1 + " " + score1 +
+    " - " + score2 + " " + player2;
+}
+
+function sendMessage() {
+
+  let message = document.getElementById("message").value;
+
+  if (!message) {
+    alert("Write a message first.");
+    return;
+  }
+
+  let newMessage = document.createElement("div");
+
+  newMessage.className = "chat";
+  newMessage.innerHTML = "👤 Player: " + message;
+
+  document.getElementById("messages").appendChild(newMessage);
+
+  document.getElementById("message").value = "";
+}
+
+</script>
+
+</body>
+  </html>
